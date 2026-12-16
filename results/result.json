@@ -1,0 +1,448 @@
+{
+ "challenge_id": "JETCAS-2017-616",
+ "task_version": "0.2-draft",
+ "challenge_level": "L3",
+ "level_status": {
+  "L1": "complete_baseline_with_diff_process_ppa",
+  "L2": "unrolled routed to final-eco-v3 GDS/SPEF: setup clean (worst slack max +5.81 ns @ 10 ns, min period 4.19 ns, Fmax 238.80 MHz), max_cap/max_slew/max_fanout 0; hold 838 violations worst -0.03 ns under the SDC 0.20 ns hold uncertainty (not closed); post-route SDF generated (186 MB) and timed netlist generated; Verilator zero-delay gate-level regression PASS on 5 unrolled vectors incl. 12-frame overlap (latency 46 cycles, output interval 50 cycles); SDF-timed Icarus/Verilator simulation not completed due to simulator/15 GB host limits; flex PnR not completed; Nangate45 single typical corner.",
+  "L3": "Nangate45 FreePDK45 KLayout full-chip DRC PASSED: 0 violations across all enabled categories (FEOL/BEOL/Off-grid/ANTENNA), zero waivers/skips, report 6_drc.lyrdb items=0 on final-eco-v3 6_final.gds; 1894 ANTENNA_X1 diodes inserted (diode-only antenna repair + ECO); Kepler LEC synth vs final UNSAT/IDENTICAL; custom FreePDK45 KLayout LVS deck validated on 8 standard cells + 2-cell hierarchy; full-chip LVS: not completed (no official Nangate45 deck; custom FreePDK45_lvs.py deck validated on 8 single cells + 2-cell hierarchy; full-chip LVS not run due to 15 GB host memory/time limits; no transistor-level clean claim); target ST 28nm FD-SOI same-process DRC/LVS remains blocked (licensed PDK unavailable)."
+ },
+ "paper": {
+  "title": "PolarBear: A 28-nm FD-SOI ASIC for Decoding of Polar Codes",
+  "doi": "10.1109/JETCAS.2017.2745704",
+  "pdf_sha256": "41659be436450910d53de43c1190c7d0bb0353bb069c928a750fe5e4479db155",
+  "version_note": "arXiv v2 12 pages; spec references 14-page IEEE version e4d22e..."
+ },
+ "tool_versions": {
+  "yosys": "0.68+post",
+  "abc": "yosys-abc (Yosys 0.68)",
+  "iverilog": "12.0",
+  "openroad": "26Q4-3723-ge545fa7c8a",
+  "python": "3.9.25 host, 3.14.4 container",
+  "klayout": "python module",
+  "cocotb": "2.1.0"
+ },
+ "model": {
+  "frozen_sets": {
+   "flex_k512": "PW beta=2^0.25 b=127 FC=52",
+   "flex_k520_crc": "PW b=127 FC=50",
+   "unrolled_k869": "PW b=55 FC=29"
+  },
+  "conventions": "docs/conventions.md"
+ },
+ "verification": {
+  "vectors_total": 27,
+  "pass": 27,
+  "fail": 0,
+  "log": "results/logs/regression.log",
+  "overlap": {
+   "frames": 12,
+   "gap_cycles": 50,
+   "latency_cycles": 46,
+   "output_interval_cycles": 50
+  }
+ },
+ "rtl_cycles": {
+  "flex_baseline": {
+   "sc": 2081,
+   "scf_per_attempt": 2081,
+   "scf_worst_t8": 16648,
+   "scl": 2601
+  },
+  "flex_optimized": {
+   "sc": 1841,
+   "scf_per_attempt": 1841,
+   "scf_worst_t8": 14728,
+   "scl": 2361
+  },
+  "unrolled": 46
+ },
+ "synthesis": {
+  "process": "Nangate45 academic library (different process; ST 28nm FD-SOI blocked)",
+  "flex_decoder": {
+   "cells": 571265,
+   "area_um2": 976643.206,
+   "sequential_cells": {
+    "DFFR_X1": 12200,
+    "DFFS_X1": 5,
+    "DFF_X1": 56834
+   },
+   "seq_area_um2": 321933.948,
+   "seq_pct": 32.96,
+   "log": "synthesis/reports/flex_yosys.log"
+  },
+  "unrolled_decoder": {
+   "cells": 283190,
+   "area_um2": 444088.596,
+   "sequential_cells": {
+    "DFFR_X1": 4105,
+    "DFF_X1": 21563
+   },
+   "seq_area_um2": 119346.486,
+   "seq_pct": 26.87,
+   "log": "synthesis/reports/unrolled_yosys.log"
+  }
+ },
+ "prelayout_sta": {
+  "constraint": "10ns clock, 0.2ns uncertainty, 2ns IO delay",
+  "flex": {
+   "wns_ns": -24086.95,
+   "tns_ns": -1155860736.0,
+   "note": "unbuffered high-fanout pre-layout paths"
+  },
+  "unrolled": {
+   "wns_ns": -13.19,
+   "tns_ns": -47224.46,
+   "note": "in_valid high fanout pre-layout"
+  },
+  "power_vectorless": {
+   "flex_total_W": 0.3,
+   "unrolled_total_W": 0.0272,
+   "caveat": "default activity, activity propagation warnings, Nangate45 typical 100MHz"
+  }
+ },
+ "physical": {
+  "status": "unrolled completed ORFS route/finish/GDS/SPEF (final-eco-v3) with diode-only antenna repair and ECO; KLayout full-chip DRC 0 violations; flex not routed",
+  "tool": "ORFS/OpenROAD 26Q4 Nangate45",
+  "scripts": [
+   "physical/designs/nangate45/polar_flex/config.mk",
+   "physical/designs/nangate45/polar_unrolled/config.mk",
+   "physical/lvs/FreePDK45_lvs.py",
+   "physical/lvs/mk_hier_test.py",
+   "physical/lvs/mk_single_cell.py",
+   "physical/scripts/ant_diode_repair_drt.tcl",
+   "physical/scripts/ant_diode_repair_grt.tcl",
+   "physical/scripts/ant_patch.tcl",
+   "physical/scripts/eco_add_diodes.tcl",
+   "physical/scripts/gen_antenna_lef.py",
+   "physical/scripts/postroute_sta_sdf.tcl",
+   "physical/scripts/preempt_ant_patch.tcl",
+   "physical/scripts/run_pnr_ant3.sh",
+   "physical/scripts/run_pnr_preset.sh",
+   "physical/scripts/sdf_to_timed.py"
+  ],
+  "log": "physical/reports/polar_unrolled_ant3_orfs.log",
+  "drc": "passed: KLayout FreePDK45 full-chip 0 violations (all categories enabled, no waivers/skips)",
+  "lvs": "Nangate45 has no official KLayout LVS deck; custom FreePDK45_lvs.py deck written and validated on 8 single cells (INV_X1, NAND2_X1, DFF_X1, AOI211_X1, XOR2_X1, TINV_X1, TBUF_X1, SDFF_X1) and a 2-cell hierarchical test (all netlists match). Full-chip LVS: not completed (no official Nangate45 deck; custom FreePDK45_lvs.py deck validated on 8 single cells + 2-cell hierarchy; full-chip LVS not run due to 15 GB host memory/time limits; no transistor-level clean claim). Target ST 28nm FD-SOI transistor-level LVS remains blocked (PDK unavailable).",
+  "unrolled": {
+   "die_um": "1128.42x1128.42",
+   "die_area_mm2": 1.273,
+   "components_final_def": 728407,
+   "nets": 356180,
+   "route_drc_orfs": 0,
+   "postroute_setup_wns_ns": 0.0,
+   "postroute_setup_tns_ns": 0.0,
+   "postroute_worst_slack_ns": 5.81,
+   "postroute_min_period_ns": 4.19,
+   "postroute_fmax_mhz": 238.8,
+   "clock_skew_ns": 0.27,
+   "hold_violations": 838,
+   "hold_worst_ns": -0.03,
+   "max_cap_violations": 0,
+   "max_slew_violations": 0,
+   "max_fanout_violations": 0,
+   "power_mW_100MHz_vectorless": 42.2,
+   "gds_bytes": 246259552,
+   "spef_bytes": 322443124,
+   "report": "physical/reports/polar_unrolled_ant3_orfs.log",
+   "finish_report": "physical/runs/polar_unrolled/reports/nangate45/unrolled_decoder/base/6_finish.rpt",
+   "layout_version": "final-eco-v3",
+   "antenna_diodes": 1894,
+   "hold_uncertainty_ns": 0.2,
+   "power_breakdown_mW": {
+    "internal": 24.3,
+    "switching": 7.33,
+    "leakage": 10.6,
+    "clock": 13.8
+   },
+   "def_bytes": 261694369,
+   "verilog_bytes": 31066571,
+   "cdl_bytes": 34435175,
+   "sha256": {
+    "6_final.gds": "8c2798f71c06d3fb8304813b902aeb3e303c74ebf108107174181566333cc2c5",
+    "6_final.def": "edf57fbb932b512f25d3cb3dd810f7d816403c1daca55f1261259ddef43fae89",
+    "6_final.v": "2d80425b62d93ef6ab26e405b785c1eb14eaf691f296eab145bffe880d5d1a13",
+    "6_final_lec.v": "2d80425b62d93ef6ab26e405b785c1eb14eaf691f296eab145bffe880d5d1a13",
+    "6_final.spef": "c1e2a87c15675ad1145e8ec564fc1ed8a9af1c97fd5aa263ce89cdebb124c498",
+    "6_final.cdl": "5676b99405fa3840de4ede2d2b50facb01bcd87c716e73fe4c42b78f113c08a7"
+   },
+   "postroute_sta_log": "physical/reports/postroute_sta_sdf.log",
+   "postroute_sdf": "physical/reports/postroute/unrolled_routed.sdf"
+  },
+  "drc_klayout": {
+   "status": "completed: 0 violations (clean on Nangate45 FreePDK45 deck)",
+   "layout_version": "final-eco-v3",
+   "deck": "FreePDK45_drc.py (FEOL=True, BEOL=True, OFFGRID=True, ANTENNA=True; unmodified)",
+   "total_violations": 0,
+   "categories": {},
+   "non_antenna_categories": 0,
+   "waivers": 0,
+   "skipped_checks": 0,
+   "elapsed_s": 3324.7,
+   "peak_mem_kb": 12295100,
+   "report": "physical/runs/polar_unrolled/reports/nangate45/unrolled_decoder/base/6_drc.lyrdb",
+   "report_items": 0,
+   "log": "physical/reports/polar_unrolled_drc_final.log",
+   "root_cause_fixed": "GDS-derived ANTENNAGATEAREA/ANTENNADIFFAREA + per-metal ANTENNAAREARATIO 300 custom LEFs; diode-only repair_antennas (GRT + post-DRT hooks) + 3-net post-route ECO; 1894 ANTENNA_X1 diodes",
+   "clean_claim": true,
+   "clean_scope": "Nangate45 FreePDK45 KLayout deck full-chip; does NOT represent ST 28nm FD-SOI signoff (PDK unavailable)"
+  },
+  "gate_level_lec_kepler": {
+   "result": "UNSAT / Circuits are IDENTICAL",
+   "compared": [
+    "synthesis/netlist/unrolled_decoder_synth.v",
+    "physical/runs/polar_unrolled/results/nangate45/unrolled_decoder/base/6_final_lec.v"
+   ],
+   "log": "physical/reports/unrolled_lec_check.log",
+   "note": "gate-level LEC only, not transistor-level LVS",
+   "layout_version": "final-eco-v3"
+  },
+  "finish_log": "physical/reports/polar_unrolled_finish_eco.log",
+  "layout_version": "final-eco-v3",
+  "gate_level_sim": {
+   "zero_delay_verilator": {
+    "tool": "Verilator 5.032 --binary --timing on zero-delay netlist (zero_final.v from 6_final_lec.v + Yosys Liberty cell models cells.v)",
+    "instances": 330312,
+    "flops": 25668,
+    "vectors": [
+     "unr_single_noiseless",
+     "unr_zero",
+     "unr_single_4db",
+     "unr_overlap (12 frames, gap 50)",
+     "unr_extreme"
+    ],
+    "result": "all PASS; latency 46 cycles; output interval 50 cycles for overlap",
+    "log": "physical/gatesim/sim_zero_verilator_vectors.log"
+   },
+   "sdf": {
+    "file": "physical/reports/postroute/unrolled_routed.sdf",
+    "bytes": 186367873,
+    "generated_from": [
+     "6_final.odb",
+     "6_final.sdc",
+     "6_final.spef"
+    ],
+    "tool": "OpenSTA write_sdf -digits 5 (via physical/scripts/postroute_sta_sdf.tcl)",
+    "sta_summary": {
+     "worst_max_slack_ns": 5.81,
+     "worst_min_slack_ns": -0.03,
+     "setup_tns_ns": 0.0,
+     "setup_wns_ns": 0.0
+    }
+   },
+   "timed_netlist": {
+    "script": "physical/scripts/sdf_to_timed.py",
+    "output": "physical/gatesim/timed_final.v",
+    "instances": 330312,
+    "interconnect_delay_wires": 133691,
+    "note": "31.3 MB behavioral timed netlist; leftover SDF entries are 1894 ANTENNA_X1 diodes excluded from logical netlist"
+   },
+   "timed_simulation_status": "not completed: Icarus 12 vvp stalls in initialization events for the ~1M-functor flattened netlist (both zero-delay and timed); Verilator 5.032 --timing elaboration of the 485k delayed assigns requires >6.4 GB and was killed due to 15 GB host pressure from concurrent jobs. Timing evidence is provided by SDF generation + post-route STA; functional gate-level regression passed zero-delay."
+  },
+  "lvs_custom_deck": {
+   "deck": "physical/lvs/FreePDK45_lvs.py",
+   "devices": [
+    "NMOS_VTL",
+    "PMOS_VTL"
+   ],
+   "layers": "active 1/0, pwell 2/0, nwell 3/0, nplus 4/0, pplus 5/0, poly 9/0, cont 10/0, metal1..metal10 (11,13..29), via1..via9 (12,14..28)",
+   "cell_tests": "all netlists match",
+   "hierarchical_test": "2x INV_X1 top netlist match",
+   "full_chip_status": "not completed (no official Nangate45 deck; custom FreePDK45_lvs.py deck validated on 8 single cells + 2-cell hierarchy; full-chip LVS not run due to 15 GB host memory/time limits; no transistor-level clean claim)",
+   "note": "custom deck not a foundry-qualified deck"
+  }
+ },
+ "optimizations": [
+  {
+   "id": "O1",
+   "name": "frozen-prefix latency-saving skip",
+   "result": "SC 2081->1841, SCF worst 16648->14728, SCL 2601->2361 cycles; all vectors still PASS"
+  },
+  {
+   "id": "O2",
+   "name": "unrolled pipeline cut K sweep",
+   "result": "K=6 selected LAT=46<50; K=4 LAT=68 invalid for II=50; K=8 LAT=34"
+  },
+  {
+   "id": "O3",
+   "name": "LLR quantization step delta sweep",
+   "result": "unrolled 4dB 2000 frames: delta=1.0 FER 0.070, delta=1.25 FER 0.0645; 4.5dB 0.0185->0.011"
+  }
+ ],
+ "limitations": [
+  "No licensed ST 28nm FD-SOI PDK; same-process PPA/DRC/LVS/temperature stability blocked",
+  "No open-source 28nm PDK; Nangate45 (45nm academic, single typical corner 25C/1.1V) used as proxy; no multi-corner/temperature verification",
+  "Final layout hold: 838 violations worst -0.03 ns under SDC 0.20 ns hold uncertainty (not timing-closed); setup/cap/slew/fanout clean",
+  "No official Nangate45 KLayout LVS deck; custom FreePDK45 KLayout LVS deck validated on cells/hierarchy; full-chip LVS status: not completed (no official Nangate45 deck; custom FreePDK45_lvs.py deck validated on 8 single cells + 2-cell hierarchy; full-chip LVS not run due to 15 GB host memory/time limits; no transistor-level clean claim)",
+  "SDF generated from final layout; SDF-timed gate-level simulation not completed (Icarus vvp init hang / Verilator timing elaboration memory); zero-delay Verilator gate-level regression PASS",
+  "Formal PDF 14-page version not available; arXiv v2 used",
+  "Paper frozen set not public; PW construction used; FER absolute differences",
+  "Unrolled implementation uses K=6 grouped pipeline LAT=46 rather than 283-cycle partial pipeline",
+  "Final DRC clean is on Nangate45 FreePDK45 KLayout deck, not ST 28nm FD-SOI signoff"
+ ],
+ "metrics": [
+  {
+   "id": "sc_cyc",
+   "condition": "sc",
+   "unit": "cycles",
+   "paper_reference": {
+    "kind": "measured",
+    "value": 1833,
+    "source": "Table III SC"
+   },
+   "rtl_sim": {
+    "value": 1841,
+    "baseline": 2081,
+    "note": "includes 1-cycle ST_CHK; optimized frozen-prefix skip"
+   },
+   "status": "simulated_fixed_point"
+  },
+  {
+   "id": "sc_rate",
+   "condition": "sc",
+   "unit": "Mb/s",
+   "paper_reference": {
+    "value": 187.6
+   },
+   "derived": {
+    "value": 186.9,
+    "formula": "N*fclk/L, fclk=336MHz, L=1841"
+   },
+   "status": "derived"
+  },
+  {
+   "id": "sc_energy",
+   "condition": "sc",
+   "unit": "pJ/bit",
+   "paper_reference": {
+    "value": 95.0
+   },
+   "status": "blocked_same_process",
+   "note": "ST 28nm FD-SOI PDK unavailable; Nangate45 vectorless estimate not comparable"
+  },
+  {
+   "id": "scf_max",
+   "condition": "scf",
+   "unit": "cycles",
+   "paper_reference": {
+    "value": 14664
+   },
+   "rtl_sim": {
+    "value": 14728,
+    "baseline": 16648,
+    "note": "1841*8 attempts"
+   },
+   "status": "simulated_fixed_point"
+  },
+  {
+   "id": "scf_floor",
+   "condition": "scf",
+   "unit": "Mb/s",
+   "paper_reference": {
+    "value": 23.5
+   },
+   "derived": {
+    "value": 23.36,
+    "formula": "1024*336MHz/14728"
+   },
+   "status": "derived"
+  },
+  {
+   "id": "scl_cyc",
+   "condition": "scl",
+   "unit": "cycles",
+   "paper_reference": {
+    "value": 2408
+   },
+   "rtl_sim": {
+    "value": 2361,
+    "baseline": 2601,
+    "note": "includes 520 fork cycles + 1 check"
+   },
+   "status": "simulated_fixed_point"
+  },
+  {
+   "id": "scl_rate",
+   "condition": "scl",
+   "unit": "Mb/s",
+   "paper_reference": {
+    "value": 130.9
+   },
+   "derived": {
+    "value": 133.6,
+    "formula": "1024*308MHz/2361"
+   },
+   "status": "derived"
+  },
+  {
+   "id": "scl_energy",
+   "condition": "scl",
+   "unit": "pJ/bit",
+   "paper_reference": {
+    "value": 178.1
+   },
+   "status": "blocked_same_process"
+  },
+  {
+   "id": "unrolled_cyc",
+   "condition": "unrolled",
+   "unit": "cycles",
+   "paper_reference": {
+    "value": 283
+   },
+   "rtl_sim": {
+    "value": 46,
+    "note": "K=6 fully unrolled pipeline latency; different from paper partial pipeline"
+   },
+   "status": "simulated_fixed_point"
+  },
+  {
+   "id": "unrolled_rate",
+   "condition": "unrolled",
+   "unit": "Mb/s",
+   "paper_reference": {
+    "value": 9233.8
+   },
+   "derived": {
+    "value_451mhz_ii50": 9233.8,
+    "value_100mhz_ii50": 2048.0,
+    "formula": "N*fclk/II"
+   },
+   "status": "derived_ii50_tested_requires_fmax"
+  },
+  {
+   "id": "unrolled_power",
+   "condition": "unrolled",
+   "unit": "mW",
+   "paper_reference": {
+    "value": 10.6
+   },
+   "prelayout_sta_estimate": {
+    "value": 27.2,
+    "note": "Nangate45 typical, 100MHz, default vectorless activity = rough estimate"
+   },
+   "status": "estimated_different_process",
+   "postroute_sta_estimate": {
+    "value_mW_100MHz": 42.2,
+    "note": "Nangate45 typical vectorless post-route, final-eco-v3: internal 24.3 + switching 7.33 + leakage 10.6 = 42.2 mW; clock 13.8 mW; not comparable to paper 28nm"
+   }
+  },
+  {
+   "id": "unrolled_energy",
+   "condition": "unrolled",
+   "unit": "pJ/bit",
+   "paper_reference": {
+    "value": 1.15
+   },
+   "prelayout_estimate": {
+    "value": 13.3,
+    "note": "27.2mW / 2.048Gbps; vectorless diff-process estimate"
+   },
+   "status": "estimated_different_process",
+   "postroute_estimate": {
+    "value_pJ_per_bit": 20.6,
+    "note": "42.2 mW / 2.048 Gbps at 100 MHz II=50; different-process rough estimate"
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+[WARNING STA-0168] unknown field nets.
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _1078839_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       2.0000    2.0000 ^ input external delay
+21706.4102    0.0000    0.0000    2.0000 ^ rst_n (in)
+             0.0000    0.0000    2.0000 ^ _1078839_/RN (DFFR_X1)
+                                 2.0000   data arrival time
+
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000   clock uncertainty
+                       0.0000    0.2000   clock reconvergence pessimism
+                                 0.2000 ^ _1078839_/CK (DFFR_X1)
+                       0.1814    0.3814   library removal time
+                                 0.3814   data required time
+-------------------------------------------------------------------------------
+                                 0.3814   data required time
+                                -2.0000   data arrival time
+-------------------------------------------------------------------------------
+                                 1.6186   slack (MET)
+
+
+Startpoint: _1107096_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1103585_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _1107096_/CK (DFFR_X1)
+   6.6352    0.0206    0.0789    0.0789 ^ _1107096_/QN (DFFR_X1)
+             0.0206    0.0000    0.0789 ^ _1072272_/A2 (OAI33_X1)
+   1.0527    0.0045    0.0154    0.0943 v _1072272_/ZN (OAI33_X1)
+             0.0045    0.0000    0.0943 v _1103585_/D (DFFR_X1)
+                                 0.0943   data arrival time
+
+             0.0000    0.0000    0.0000   clock clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000   clock uncertainty
+                       0.0000    0.2000   clock reconvergence pessimism
+                                 0.2000 ^ _1103585_/CK (DFFR_X1)
+                       0.0027    0.2027   library hold time
+                                 0.2027   data required time
+-------------------------------------------------------------------------------
+                                 0.2027   data required time
+                                -0.0943   data arrival time
+-------------------------------------------------------------------------------
+                                -0.1084   slack (VIOLATED)
+
+

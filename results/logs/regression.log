@@ -1,0 +1,30 @@
+== Compile flex_decoder ==
+== Compile unrolled_decoder ==
+flex/case_sc_extreme: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_sc_noiseless: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_sc_rand: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_sc_zero: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scf_exhaust: RESULT mode=1 cyc=14728 crc_ok=0 attempts=8 errors=0 PASS 
+flex/case_scf_hi: RESULT mode=1 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scf_max: RESULT mode=1 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scf_retry: RESULT mode=1 cyc=3682 crc_ok=1 attempts=2 errors=0 PASS 
+flex/case_scf_tie_zero: RESULT mode=1 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scl_extreme: RESULT mode=2 cyc=2361 crc_ok=0 attempts=1 errors=0 PASS 
+flex/case_scl_fallback: RESULT mode=2 cyc=2361 crc_ok=0 attempts=1 errors=0 PASS 
+flex/case_scl_hi: RESULT mode=2 cyc=2361 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scl_tie_zero: RESULT mode=2 cyc=2361 crc_ok=1 attempts=1 errors=0 PASS 
+flex/case_scl_zero: RESULT mode=2 cyc=2361 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_sc_0: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_sc_1: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_sc_2: RESULT mode=0 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_sc_mask: RESULT mode=0 cyc=2081 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_scf_0: RESULT mode=1 cyc=11046 crc_ok=1 attempts=6 errors=0 PASS 
+flex/rand_scf_1: RESULT mode=1 cyc=1841 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_scl_0: RESULT mode=2 cyc=2361 crc_ok=1 attempts=1 errors=0 PASS 
+flex/rand_scl_1: RESULT mode=2 cyc=2361 crc_ok=1 attempts=1 errors=0 PASS 
+unrolled/unr_extreme: RESULT frames=1 errors=0 PASS  FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+unrolled/unr_overlap: RESULT frames=12 errors=0 PASS  FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+unrolled/unr_single_4db: RESULT frames=1 errors=0 PASS  FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+unrolled/unr_single_noiseless: RESULT frames=1 errors=0 PASS  FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+unrolled/unr_zero: RESULT frames=1 errors=0 PASS  FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+SUMMARY pass=27 fail=0

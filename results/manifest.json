@@ -1,0 +1,98 @@
+{
+ "challenge_id": "JETCAS-2017-616",
+ "task_version": "0.2-draft",
+ "challenge_level": "L3",
+ "required_roles": {
+  "rtl": [
+   "rtl/flex_decoder.sv",
+   "rtl/flex_decoder_baseline.sv",
+   "rtl/unrolled_decoder.sv"
+  ],
+  "reference_model": [
+   "model/polar_model.py",
+   "model/unrolled_model.py"
+  ],
+  "testbench": [
+   "tb/tb_flex.sv",
+   "tb/tb_unrolled.sv"
+  ],
+  "measurement_code": [
+   "physical/lvs/FreePDK45_lvs.py",
+   "physical/scripts/ant_diode_repair_drt.tcl",
+   "physical/scripts/ant_diode_repair_grt.tcl",
+   "physical/scripts/ant_patch.tcl",
+   "physical/scripts/eco_add_diodes.tcl",
+   "physical/scripts/gen_antenna_lef.py",
+   "physical/scripts/postroute_sta_sdf.tcl",
+   "physical/scripts/preempt_ant_patch.tcl",
+   "physical/scripts/run_pnr_ant3.sh",
+   "physical/scripts/sdf_to_timed.py",
+   "scripts/gen_more_vectors.py",
+   "scripts/gen_rand_vectors.py",
+   "scripts/gen_unrolled_rtl.py",
+   "scripts/gen_unrolled_vectors.py",
+   "scripts/gen_vectors.py",
+   "scripts/make_plots.py",
+   "scripts/run_curves.py",
+   "scripts/run_regression.sh"
+  ],
+  "netlist": [
+   "synthesis/netlist/flex_decoder_synth.v",
+   "synthesis/netlist/unrolled_decoder_synth.v"
+  ],
+  "raw_evidence": [
+   "physical/antenna/diff_area.tsv",
+   "physical/antenna/gate_area.tsv",
+   "physical/gatesim/sim_zero_verilator_vectors.log",
+   "physical/gatesim/verilator_zero.log",
+   "physical/lvs/FreePDK45_lvs.py",
+   "physical/reports/polar_unrolled_ant3_orfs.log",
+   "physical/reports/polar_unrolled_drc_final.log",
+   "physical/reports/polar_unrolled_finish_eco.log",
+   "physical/reports/polar_unrolled_orfs.log",
+   "physical/reports/postroute/unrolled_routed.sdf",
+   "physical/reports/postroute_sta_sdf.log",
+   "physical/reports/unrolled_lec_check.log",
+   "results/curves_sc.json",
+   "results/curves_scf.json",
+   "results/curves_scl.json",
+   "results/curves_unr.json",
+   "results/curves_unr_delta.json",
+   "results/logs/gcd.log",
+   "results/logs/regression.log",
+   "results/quant_error.json",
+   "synthesis/reports/flex_sta_setup.rpt",
+   "synthesis/reports/flex_yosys.log",
+   "synthesis/reports/unrolled_sta_setup.rpt",
+   "synthesis/reports/unrolled_yosys.log"
+  ],
+  "manifest_json": [
+   "results/manifest.json"
+  ],
+  "result_json": [
+   "results/result.json"
+  ],
+  "replay_instructions": [
+   "Makefile",
+   "PROGRESS.md"
+  ],
+  "design_report": [
+   "REPORT.md"
+  ]
+ },
+ "docs": [
+  "docs/environment.md",
+  "docs/paper_analysis.md",
+  "docs/conventions.md",
+  "docs/architectures.md",
+  "docs/verification.md"
+ ],
+ "figures": [
+  "figures/fig_fer_ber_flex.png",
+  "figures/fig_unrolled_curves.png",
+  "figures/fig_quant_error.png",
+  "figures/fig_latency.png",
+  "figures/fig_scf_attempts.png"
+ ],
+ "data_policy": "local_only; no PDK/paper/raw waveform/credential uploaded to public platform"
+}

@@ -1,0 +1,6 @@
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING STA-0441] set_input_delay relative to a clock defined on the same port/pin not allowed.
+Design area 976643 um^2 100% utilization.
+STA_DONE
+min_period_query_failed: Wrong number of arguments :sta::find_clk_min_period clk ignore_port_paths  argument 2

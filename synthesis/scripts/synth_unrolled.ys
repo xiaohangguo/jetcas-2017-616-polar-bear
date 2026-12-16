@@ -1,0 +1,8 @@
+read_verilog -sv rtl/unrolled_decoder.sv
+hierarchy -check -top unrolled_decoder
+synth -top unrolled_decoder -flatten -noabc
+dfflibmap -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib -script /work/synthesis/scripts/abc_fast.script
+opt_clean
+stat -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr /work/synthesis/netlist/unrolled_decoder_synth.v

@@ -1,0 +1,229 @@
+OpenROAD 26Q4-3723-ge545fa7c8a 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+=== WORST SLACK ===
+worst slack max 5.81
+worst slack min -0.03
+tns max 0.00
+wns max 0.00
+=== CHECK TYPES ===
+=== CHECK SETUP ===
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _515054_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ rst_n (in)
+   0.05    2.05 ^ input4098/Z (BUF_X2)
+   0.05    2.10 ^ place11430/Z (BUF_X2)
+   0.05    2.14 ^ max_cap36353/Z (BUF_X4)
+   0.12    2.26 ^ place11429/Z (BUF_X2)
+   0.08    2.34 ^ place11428/Z (BUF_X4)
+   0.09    2.42 ^ place11427/Z (BUF_X4)
+   0.12    2.54 ^ place11426/Z (BUF_X4)
+   0.10    2.64 ^ place11425/Z (BUF_X4)
+   0.11    2.75 ^ place11424/Z (BUF_X2)
+   0.04    2.80 ^ place11423/Z (BUF_X2)
+   0.05    2.85 ^ max_cap36308/Z (BUF_X4)
+   0.05    2.90 ^ place11422/Z (BUF_X2)
+   0.04    2.93 ^ max_cap36105/Z (BUF_X4)
+   0.11    3.05 ^ place11417/Z (BUF_X2)
+   0.10    3.15 ^ place11416/Z (BUF_X2)
+   0.07    3.21 ^ place11415/Z (BUF_X1)
+   0.04    3.25 ^ wire35609/Z (BUF_X4)
+   0.01    3.26 ^ _515054_/RN (DFFR_X1)
+           3.26   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.52   10.52   clock network delay (propagated)
+  -0.20   10.32   clock uncertainty
+   0.00   10.32   clock reconvergence pessimism
+          10.32 ^ _515054_/CK (DFFR_X1)
+   0.06   10.38   library recovery time
+          10.38   data required time
+---------------------------------------------------------
+          10.38   data required time
+          -3.26   data arrival time
+---------------------------------------------------------
+           7.12   slack (MET)
+
+
+Startpoint: _517555_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _517517_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.53    0.53   clock network delay (propagated)
+   0.00    0.53 ^ _517555_/CK (DFF_X1)
+   0.09    0.62 ^ _517555_/QN (DFF_X1)
+   0.03    0.65 v _421020_/ZN (NAND3_X1)
+   0.06    0.71 v _421021_/Z (XOR2_X1)
+   0.08    0.78 v _421022_/Z (MUX2_X1)
+   0.06    0.85 v _421026_/Z (XOR2_X1)
+   0.03    0.88 v _421047_/ZN (AND3_X1)
+   0.06    0.94 ^ _421050_/ZN (OAI21_X1)
+   0.03    0.97 v _421051_/ZN (NAND2_X1)
+   0.06    1.04 v _421059_/Z (MUX2_X1)
+   0.09    1.12 ^ _421068_/ZN (NOR4_X1)
+   0.03    1.15 v _421069_/ZN (XNOR2_X1)
+   0.10    1.25 ^ _421070_/ZN (AOI21_X1)
+   0.03    1.28 v _421098_/ZN (AOI21_X1)
+   0.13    1.40 v _421101_/ZN (OR4_X1)
+   0.04    1.44 ^ _421112_/ZN (AOI21_X1)
+   0.02    1.46 v _421123_/ZN (AOI221_X1)
+   0.08    1.54 ^ _421124_/ZN (OAI21_X1)
+   0.10    1.64 ^ _421132_/Z (MUX2_X1)
+   0.05    1.69 v _421133_/ZN (INV_X1)
+   0.09    1.79 ^ _421135_/ZN (NOR4_X1)
+   0.05    1.83 ^ _421136_/ZN (XNOR2_X1)
+   0.07    1.91 ^ _421137_/Z (MUX2_X1)
+   0.03    1.93 v _421167_/ZN (AOI21_X1)
+   0.12    2.06 v _421170_/ZN (OR4_X1)
+   0.04    2.10 ^ _421183_/ZN (AOI211_X1)
+   0.02    2.12 v _421197_/ZN (AOI211_X1)
+   0.06    2.18 ^ _421200_/ZN (OAI21_X1)
+   0.04    2.22 ^ max_cap32687/Z (BUF_X2)
+   0.09    2.31 v _421216_/Z (MUX2_X1)
+   0.10    2.41 ^ _421218_/ZN (NOR4_X1)
+   0.03    2.44 v _421219_/ZN (XNOR2_X1)
+   0.08    2.52 ^ _421220_/ZN (AOI21_X1)
+   0.03    2.55 v _421478_/ZN (AOI21_X1)
+   0.11    2.66 v _421489_/ZN (OR4_X1)
+   0.04    2.71 ^ _421503_/ZN (AOI211_X1)
+   0.02    2.73 v _421518_/ZN (AOI211_X1)
+   0.05    2.77 ^ _421519_/ZN (OAI21_X1)
+   0.04    2.81 ^ max_cap32282/Z (BUF_X2)
+   0.09    2.90 v _421533_/Z (MUX2_X1)
+   0.10    2.99 ^ _421535_/ZN (NOR4_X1)
+   0.05    3.04 ^ _421536_/ZN (XNOR2_X1)
+   0.08    3.12 ^ _421538_/Z (MUX2_X1)
+   0.07    3.19 v _422568_/Z (MUX2_X1)
+   0.04    3.23 v _422594_/ZN (XNOR2_X1)
+   0.03    3.26 ^ _422596_/ZN (AOI21_X1)
+   0.03    3.28 v _422597_/ZN (OAI211_X1)
+   0.08    3.36 ^ _422598_/ZN (AOI21_X1)
+   0.07    3.44 v _422610_/Z (MUX2_X1)
+   0.06    3.49 v _422613_/Z (XOR2_X1)
+   0.03    3.52 ^ _422614_/ZN (NOR2_X1)
+   0.02    3.55 v _422625_/ZN (AOI221_X1)
+   0.09    3.64 ^ _422626_/ZN (OAI21_X1)
+   0.07    3.71 v _422633_/Z (MUX2_X1)
+   0.06    3.77 v _422634_/Z (XOR2_X1)
+   0.03    3.80 v _422638_/ZN (AND3_X1)
+   0.07    3.87 ^ _422649_/ZN (AOI221_X1)
+   0.04    3.92 v _422650_/ZN (OAI21_X1)
+   0.05    3.96 v _422654_/ZN (AND2_X1)
+   0.08    4.05 v _422656_/ZN (OR3_X1)
+   0.01    4.06 ^ _422658_/ZN (NAND2_X1)
+   0.10    4.16 ^ _422659_/Z (MUX2_X1)
+   0.09    4.25 v _508340_/Z (MUX2_X1)
+   0.06    4.31 v _508342_/Z (XOR2_X1)
+   0.05    4.36 ^ _508343_/ZN (NOR3_X1)
+   0.02    4.38 v _508344_/ZN (AOI21_X1)
+   0.04    4.42 ^ _508345_/ZN (OAI211_X1)
+   0.02    4.44 v _508350_/ZN (AOI21_X1)
+   0.04    4.48 v _508351_/ZN (XNOR2_X1)
+   0.01    4.49 ^ _508352_/ZN (INV_X1)
+   0.00    4.49 ^ _517517_/D (DFF_X1)
+           4.49   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.53   10.53   clock network delay (propagated)
+  -0.20   10.33   clock uncertainty
+   0.00   10.33   clock reconvergence pessimism
+          10.33 ^ _517517_/CK (DFF_X1)
+  -0.03   10.30   library setup time
+          10.30   data required time
+---------------------------------------------------------
+          10.30   data required time
+          -4.49   data arrival time
+---------------------------------------------------------
+           5.81   slack (MET)
+
+
+=== CHECK HOLD ===
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _517094_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ rst_n (in)
+   0.05    2.05 ^ input4098/Z (BUF_X2)
+   0.01    2.06 ^ _517094_/RN (DFFR_X1)
+           2.06   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.52    0.52   clock network delay (propagated)
+   0.20    0.72   clock uncertainty
+   0.00    0.72   clock reconvergence pessimism
+           0.72 ^ _517094_/CK (DFFR_X1)
+   0.23    0.95   library removal time
+           0.95   data required time
+---------------------------------------------------------
+           0.95   data required time
+          -2.06   data arrival time
+---------------------------------------------------------
+           1.11   slack (MET)
+
+
+Startpoint: _521591_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _517144_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.52    0.52   clock network delay (propagated)
+   0.00    0.52 ^ _521591_/CK (DFF_X1)
+   0.09    0.61 v _521591_/Q (DFF_X1)
+   0.03    0.64 v hold28805/Z (BUF_X1)
+   0.03    0.67 ^ _491768_/Z (XOR2_X1)
+   0.03    0.70 v _491792_/ZN (XNOR2_X1)
+   0.05    0.75 ^ _511580_/ZN (INV_X1)
+   0.00    0.75 ^ _517144_/D (DFF_X1)
+           0.75   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.56    0.56   clock network delay (propagated)
+   0.20    0.76   clock uncertainty
+   0.00    0.76   clock reconvergence pessimism
+           0.76 ^ _517144_/CK (DFF_X1)
+   0.02    0.78   library hold time
+           0.78   data required time
+---------------------------------------------------------
+           0.78   data required time
+          -0.75   data arrival time
+---------------------------------------------------------
+          -0.03   slack (VIOLATED)
+
+
+=== POWER ===
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.78e-02   0.00e+00   1.97e-03   1.97e-02  46.8%
+Combinational          1.13e-04   1.89e-04   8.42e-03   8.72e-03  20.7%
+Clock                  6.39e-03   7.14e-03   2.25e-04   1.38e-02  32.6%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.43e-02   7.33e-03   1.06e-02   4.22e-02 100.0%
+                          57.5%      17.4%      25.1%
+=== WRITE SDF ===
+SDF_DONE

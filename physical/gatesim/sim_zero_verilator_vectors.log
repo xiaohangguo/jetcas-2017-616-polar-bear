@@ -1,0 +1,41 @@
+=== unr_single_noiseless
+OUT valid at cyc=48 frame 0
+FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+RESULT frames=1 errors=0
+PASS
+=== unr_zero
+OUT valid at cyc=48 frame 0
+FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+RESULT frames=1 errors=0
+PASS
+=== unr_single_4db
+OUT valid at cyc=48 frame 0
+FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+RESULT frames=1 errors=0
+PASS
+=== unr_overlap
+OUT valid at cyc=48 frame 0
+OUT valid at cyc=98 frame 1
+OUT valid at cyc=148 frame 2
+OUT valid at cyc=198 frame 3
+OUT valid at cyc=248 frame 4
+OUT valid at cyc=298 frame 5
+OUT valid at cyc=348 frame 6
+OUT valid at cyc=398 frame 7
+OUT valid at cyc=448 frame 8
+OUT valid at cyc=498 frame 9
+OUT valid at cyc=548 frame 10
+OUT valid at cyc=598 frame 11
+FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+FRAME 1 accept_cyc=52 out_cyc=98 latency=46
+FRAME 2 accept_cyc=102 out_cyc=148 latency=46
+FRAME 3 accept_cyc=152 out_cyc=198 latency=46
+FRAME 4 accept_cyc=202 out_cyc=248 latency=46
+FRAME 5 accept_cyc=252 out_cyc=298 latency=46
+FRAME 6 accept_cyc=302 out_cyc=348 latency=46
+FRAME 7 accept_cyc=352 out_cyc=398 latency=46
+=== unr_extreme
+OUT valid at cyc=48 frame 0
+FRAME 0 accept_cyc=2 out_cyc=48 latency=46
+RESULT frames=1 errors=0
+PASS
