@@ -6,6 +6,10 @@ PolarBear（Giard et al., IEEE JETCAS 2017, DOI `10.1109/JETCAS.2017.2745704`）
 
 本仓库是开源学术离线复现（Nangate45/FreePDK45 45 nm 代理工艺；目标 28 nm FD-SOI 授权 PDK 不可得，不宣称同工艺签核）。
 
+## 复现底座：OpenIC-EDA
+
+本工作基于 OpenIC 开源数字 EDA 底座 [OpenIC-Lab/openic-eda](https://github.com/OpenIC-Lab/openic-eda) 完成（使用的版本为 `51a6f5eb`）。该底座提供统一的 Podman 数字 EDA 镜像 `localhost/openic-digital:0.1.0`（由 `digital/Dockerfile` 基于固定 ORFS base 构建，集成 OpenROAD/OpenSTA/OpenRCX、ORFS、Yosys、ABC、Icarus Verilog、Verilator、KLayout Python、Kepler Formal 等开源工具及 Nangate45 等开源学术 PDK），并附带 GCD 工具链自检示例。本仓库的模型、RTL、回归、综合、物理流程与后仿脚本均在该底座镜像内运行和验证；`Makefile` 中的 `IMAGE ?= localhost/openic-digital:0.1.0` 即指该底座镜像，可按 openic-eda 文档自行构建。
+
 ## 目录结构
 
 ```
